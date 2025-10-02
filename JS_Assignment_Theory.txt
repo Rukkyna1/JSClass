@@ -1,0 +1,388 @@
+JavaScript Assignment — THEORY (Q1–Q3)
+=================================================
+
+This document explains every concept and every line of code in a simple, beginner‑friendly way. 
+Use this together with the accompanying `JS_Assignment_Code.js` file (which contains the clean code).
+
+-------------------------------------------------
+Q1. Define and illustrate with examples
+-------------------------------------------------
+
+a) Object
+---------
+Definition (plain English):
+- An object is like a labeled box that holds information about one thing.
+- Inside the box are pairs of (key: value). The key is the label, and the value is the information.
+- Objects help you group related data and behaviors together in one place.
+
+Example code:
+    let person = {
+      name: "Helen",
+      age: 30,
+      job: "Developer"
+    };
+    console.log(person.name);
+
+Line‑by‑line explanation:
+1) `let person = { ... };`
+   - `let person` creates a variable named `person`.
+   - `= { ... }` sets it to an object (created with `{}`).
+2) `name: "Helen",`
+   - `name` is a key (also called a property).
+   - `"Helen"` is the value for that key.
+3) `age: 30,`
+   - Another property named `age` with value `30`.
+4) `job: "Developer"`
+   - Another property named `job` with the string `"Developer"`.
+5) `console.log(person.name);`
+   - `console.log(...)` prints something to the screen.
+   - `person.name` reads the `name` property from the `person` object.
+   - This line prints: `Helen`.
+
+b) Array
+--------
+Definition (plain English):
+- An array is a list of items stored in order.
+- Each item can be reached by its index (position number), starting at 0.
+- Arrays are great for keeping multiple values under one name.
+
+Example code:
+    let fruits = ["apple", "banana", "orange"];
+    console.log(fruits[0]);
+    fruits.push("mango");
+    fruits.shift();
+    console.log(fruits);
+
+Line‑by‑line explanation:
+1) `let fruits = ["apple", "banana", "orange"];`
+   - Creates an array named `fruits` holding three strings.
+   - Positions (indexes): apple → 0, banana → 1, orange → 2.
+2) `console.log(fruits[0]);`
+   - Prints the item at index 0 (the first item): `apple`.
+3) `fruits.push("mango");`
+   - Adds `"mango"` to the END of the array.
+   - Now: `["apple", "banana", "orange", "mango"]`.
+4) `fruits.shift();`
+   - Removes the FIRST item (“apple”) from the array.
+   - Now: `["banana", "orange", "mango"]`.
+5) `console.log(fruits);`
+   - Prints the final array: `["banana", "orange", "mango"]`.
+
+c) Parameter vs Argument
+------------------------
+Definition (plain English):
+- **Parameters** are the variable names in a function definition (placeholders).
+- **Arguments** are the actual values you pass into the function when you call it.
+- Think: parameters = the “slots”; arguments = the “values” that fill those slots.
+
+Example code:
+    function add(a, b) {
+      return a + b;
+    }
+    let result = add(2, 3);
+    console.log(result);
+
+Line‑by‑line explanation:
+1) `function add(a, b) {`
+   - Defines a function named `add`.
+   - `a` and `b` are PARAMETERS (placeholders for numbers).
+2) `return a + b;`
+   - Tells the function to give back (`return`) the sum of `a` and `b`.
+3) `}` closes the function.
+4) `let result = add(2, 3);`
+   - Calls `add` with the ARGUMENTS `2` and `3` (actual values).
+   - The function runs and returns `5`.
+5) `console.log(result);`
+   - Prints `5`.
+
+d) Function
+-----------
+Definition (plain English):
+- A function is a reusable block of code that does one job.
+- You define it once, and you can run (call) it many times.
+- Functions can take inputs (parameters) and can give back an output (return value).
+
+Example code:
+    function greet(name) {
+      return "Hello, " + name + "!";
+    }
+    console.log(greet("World"));
+
+Line‑by‑line explanation:
+1) `function greet(name) {`
+   - Defines a function called `greet` that expects one parameter, `name`.
+2) `return "Hello, " + name + "!";`
+   - Builds and returns a greeting string using the given `name`.
+3) `}` closes the function.
+4) `console.log(greet("World"));`
+   - Calls `greet` with the argument `"World"` and prints the returned message.
+   - Output: `Hello, World!`
+
+e) Class
+--------
+Definition (plain English):
+- A class is a blueprint for creating objects with the same shape (same properties/methods).
+- You use the `constructor` to set up each object’s starting values.
+- Methods inside the class define what objects created from the class can do.
+
+Example code:
+    class Animal {
+      constructor(name) {
+        this.name = name;
+      }
+      speak() {
+        console.log(this.name + " makes a sound");
+      }
+    }
+    const cat = new Animal("Misty");
+    cat.speak();
+
+Line‑by‑line explanation:
+1) `class Animal {`
+   - Starts defining a class named `Animal`.
+2) `constructor(name) {`
+   - The `constructor` runs when you create a new `Animal`.
+   - It receives an input called `name`.
+3) `this.name = name;`
+   - Saves the input into the new object’s `name` property.
+4) `}` closes the constructor.
+5) `speak() { ... }`
+   - Defines a method named `speak` for all `Animal` objects.
+6) `console.log(this.name + " makes a sound");`
+   - Prints a message using the object’s `name`.
+7) `}` closes the class.
+8) `const cat = new Animal("Misty");`
+   - Creates (instantiates) a new `Animal` with the name `"Misty"`.
+9) `cat.speak();`
+   - Calls the `speak` method. Output: `Misty makes a sound`.
+
+f) Method
+---------
+Definition (plain English):
+- A method is a function that belongs to an object (or class).
+- You call it using the object: `objectName.methodName(...)`.
+- Methods usually use `this` to refer to the object they belong to.
+
+Example code:
+    const calculator = {
+      add(x, y) {
+        return x + y;
+      }
+    };
+    console.log(calculator.add(5, 7));
+
+Line‑by‑line explanation:
+1) `const calculator = { ... };`
+   - Creates an object named `calculator`.
+2) `add(x, y) { return x + y; }`
+   - Adds a METHOD named `add` that takes two inputs and returns their sum.
+3) `console.log(calculator.add(5, 7));`
+   - Calls the `add` method on the object and prints `12`.
+
+-------------------------------------------------
+Q2. Function types — define, when to use, example
+-------------------------------------------------
+
+a) Function Declaration
+-----------------------
+Definition:
+- The classic way to define a function using the `function` keyword and a name.
+- Function declarations are hoisted (you can call them before their definition in the file).
+
+When best used:
+- When you want a named function available in the whole scope (and don’t need to assign it to a variable).
+
+Example code:
+    function multiply(x, y) {
+      return x * y;
+    }
+    console.log(multiply(3, 4));
+
+Line‑by‑line explanation:
+1) `function multiply(x, y) {`
+   - Defines a named function `multiply` with parameters `x` and `y`.
+2) `return x * y;`
+   - Returns the product.
+3) `}` closes the function.
+4) `console.log(multiply(3, 4));`
+   - Calls the function with 3 and 4 → prints `12`.
+
+b) Function Expression
+----------------------
+Definition:
+- You create a function and store it in a variable.
+- Not hoisted the same way as declarations; you must define it before using it.
+
+When best used:
+- When you want functions as values (e.g., pass them around), or to control when they exist.
+
+Example code:
+    const divide = function (x, y) {
+      return x / y;
+    };
+    console.log(divide(10, 2));
+
+Line‑by‑line explanation:
+1) `const divide = function (x, y) {`
+   - Creates a constant variable named `divide` and stores a function in it.
+2) `return x / y;`
+   - Returns the division result.
+3) `};` ends the function expression statement.
+4) `console.log(divide(10, 2));`
+   - Calls the function via the variable and prints `5`.
+
+c) Arrow Function
+-----------------
+Definition:
+- A shorter syntax for functions using `=>`.
+- Arrow functions don’t have their own `this`, which can be useful inside objects/callbacks.
+
+When best used:
+- Short, one‑line functions; when you want `this` to come from the outer scope.
+
+Example code:
+    const square = (n) => n * n;
+    console.log(square(5));
+
+Line‑by‑line explanation:
+1) `const square = (n) => n * n;`
+   - Stores an arrow function in `square` that takes `n` and returns `n * n`.
+2) `console.log(square(5));`
+   - Calls it with `5` → prints `25`.
+
+d) Anonymous Function (inside setTimeout)
+-----------------------------------------
+Definition:
+- A function without a name, often used once (e.g., as a callback).
+- Common in event handlers and timers.
+
+When best used:
+- Simple, throw‑away callbacks where naming isn’t necessary.
+
+Example code:
+    setTimeout(function () {
+      console.log("This ran later");
+    }, 0);
+
+Line‑by‑line explanation:
+1) `setTimeout(function () { ... }, 0);`
+   - Schedules a function to run after a delay (0 ms here = as soon as possible).
+2) `function () { console.log("This ran later"); }`
+   - An anonymous function (no name) that prints a message when it runs.
+
+-------------------------------------------------
+Q3. Practical Coding Tasks
+-------------------------------------------------
+
+1) Car object with start()
+--------------------------
+Code:
+    const car = {
+      brand: "Toyota",
+      model: "Camry",
+      year: 2020,
+      start() {
+        console.log("Car started");
+      },
+    };
+    car.start();
+
+Line‑by‑line explanation:
+1) `const car = { ... };` creates an object named `car`.
+2) `brand: "Toyota", model: "Camry", year: 2020` set three properties.
+3) `start() { console.log("Car started"); }` defines a METHOD that prints “Car started”.
+4) `car.start();` calls the method. Output: `Car started`.
+
+2) Fruits array operations
+--------------------------
+Code:
+    let fruits2 = ["apple", "banana", "orange"];
+    console.log(fruits2[0]);
+    fruits2.push("mango");
+    fruits2.shift();
+    console.log(fruits2);
+
+Line‑by‑line explanation:
+1) Make an array with 3 fruits.
+2) Print the first fruit (`index 0`).
+3) Add `"mango"` to the end.
+4) Remove the first fruit.
+5) Print the final array.
+
+3) Sum function with parameters and arguments
+---------------------------------------------
+Code:
+    function sum(a, b) {
+      return a + b;
+    }
+    const result = sum(10, 15);
+    console.log(result);
+
+Line‑by‑line explanation:
+1) Define `sum` with parameters `a` and `b`.
+2) Return the sum.
+3) Call with arguments `10` and `15`.
+4) Print the result (`25`).
+
+4) Student class with introduce()
+---------------------------------
+Code:
+    class Student {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+      introduce() {
+        console.log(`Hi, I am ${this.name} and I am ${this.age} years old`);
+      }
+    }
+    const s1 = new Student("Aisha", 18);
+    const s2 = new Student("Ben", 20);
+    s1.introduce();
+    s2.introduce();
+
+Line‑by‑line explanation:
+1) Define `Student` class.
+2) `constructor` saves `name` and `age` on each new object.
+3) `introduce()` prints a sentence using those values.
+4) Create two students and call `introduce()` on each.
+
+5) Demonstrate all function types
+---------------------------------
+Code (already shown above and also included in the `.js` file):
+    // Function Declaration
+    function multiply(x, y) { return x * y; }
+    console.log(multiply(3, 4));
+
+    // Function Expression
+    const divide = function (x, y) { return x / y; };
+    console.log(divide(10, 2));
+
+    // Arrow Function
+    const square = (n) => n * n;
+    console.log(square(5));
+
+    // Anonymous Function inside setTimeout
+    setTimeout(function () { console.log("This ran later"); }, 0);
+
+Line‑by‑line explanation:
+- See Q2 for the detailed, per‑line explanations of each kind.
+
+-------------------------------------------------
+Appendix — How to submit (Git quick steps)
+-------------------------------------------------
+1) Make a new branch from your `JSClass` repo (replace YOURNAME with something meaningful):
+   git checkout -b feature/js-assignment-YOURNAME
+
+2) Copy the two files into your repo root (or the folder your instructor wants):
+   - JS_Assignment_Theory.txt
+   - JS_Assignment_Code.js
+
+3) Stage, commit, and push:
+   git add JS_Assignment_Theory.txt JS_Assignment_Code.js
+   git commit -m "Add JS assignment (theory + code) with line-by-line explanations"
+   git push -u origin feature/js-assignment-YOURNAME
+
+4) Create a Pull Request on GitHub from your new branch into the repo’s main branch.
+
+That’s it! Present the THEORY file to walk the class through each line, and use the CODE file to run the examples.
